@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arafat BD | Growth, SEO & Monetization</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Added GSAP for Premium Animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+        
+        :root {
+            --brand-red: #E61E2A;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            scroll-behavior: smooth;
+            background-color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* Premium Glass Navigation */
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .gradient-text {
+            background: linear-gradient(90deg, #FF0000, #cc0000);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Micro-Animations & Premium Hover Effects */
+        .pricing-card, .premium-card {
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: 0 30px 60px -15px rgba(0,0,0,0.1);
+            border-color: rgba(230, 30, 42, 0.2);
+        }
+
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: var(--brand-red);
+            transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Image Containers */
+        .img-reveal-container {
+            overflow: hidden;
+            border-radius: 1.5rem;
+        }
+        
+        .img-reveal-container img {
+            transition: transform 1s cubic-bezier(0.2, 0, 0.2, 1);
+        }
+        
+        .img-reveal-container:hover img {
+            transform: scale(1.08);
+        }
+
+        /* Smooth reveal hidden state for GSAP */
+        .gsap-reveal {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .btn-premium {
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-premium:hover {
+            box-shadow: 0 10px 20px -5px rgba(230, 30, 42, 0.4);
+            transform: translateY(-2px);
+        }
+
+        /* Carousel Styles */
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* Testimonial Animation */
+        .testimonial-slide {
+            transition: opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1), transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .testimonial-slide.hidden-slide {
+            display: none;
+            opacity: 0;
+            transform: translateX(20px);
+        }
+    </style>
+</head>
+<body class="bg-white text-gray-900">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass-nav">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <div class="flex-shrink-0 flex items-center">
+                    <span class="text-2xl font-black text-gray-900 uppercase tracking-tighter">Arafat BD</span>
+                </div>
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#home" class="nav-link font-bold text-sm uppercase tracking-wider">Home</a>
+                    <a href="#portfolio" class="nav-link font-bold text-sm uppercase tracking-wider">Portfolio</a>
+                    <a href="#services" class="nav-link font-bold text-sm uppercase tracking-wider">Services</a>
+                    <a href="#about" class="nav-link font-bold text-sm uppercase tracking-wider">About</a>
+                    <a href="#team" class="nav-link font-bold text-sm uppercase tracking-wider">Team</a>
+                    <a href="#contact" class="px-7 py-3 bg-red-600 text-white rounded-full font-extrabold text-sm uppercase tracking-widest hover:bg-red-700 transition btn-premium">Contact</a>
+                </div>
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="text-gray-600">
+                        <i class="fa-solid fa-bars-staggered text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="pt-48 pb-24 px-4 bg-white">
+        <div class="max-w-7xl mx-auto flex flex-col lg:flex-row items-center gap-16">
+            <div class="lg:w-1/2 text-center lg:text-left" id="hero-text">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-50 text-red-600 text-[10px] font-black uppercase tracking-widest mb-6">
+                    <span class="flex h-2 w-2 relative">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-red-600"></span>
+                    </span>
+                    Verified Growth Experts
+                </div>
+                <h1 class="text-5xl md:text-7xl font-extrabold leading-[1.1] mb-8 tracking-tighter">
+                    Grow Your YouTube Channel With <span class="text-red-600">Proven SEO</span>
+                </h1>
+                <p class="text-xl text-gray-500 mb-10 max-w-xl leading-relaxed">
+                    Unlock the power of strategic YouTube growth. We help creators increase views, watch hours, and subscribers through expert SEO and organic promotion.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                    <a href="#contact" class="px-10 py-5 bg-red-600 text-white rounded-2xl font-bold text-lg btn-premium shadow-lg shadow-red-100">Get Started Now</a>
+                    <a href="#portfolio" class="px-10 py-5 bg-gray-50 text-gray-800 rounded-2xl font-bold text-lg hover:bg-gray-100 transition border border-gray-100">View Success Stories</a>
+                </div>
+                <div class="mt-12 flex flex-wrap gap-10 justify-center lg:justify-start">
+                    <div>
+                        <span class="block text-4xl font-black text-gray-900 tracking-tighter">500+</span>
+                        <span class="text-xs font-bold text-gray-400 uppercase tracking-widest">Optimized</span>
+                    </div>
+                    <div>
+                        <span class="block text-4xl font-black text-gray-900 tracking-tighter">300+</span>
+                        <span class="text-xs font-bold text-gray-400 uppercase tracking-widest">Monetized</span>
+                    </div>
+                </div>
+            </div>
+            <div class="lg:w-1/2 relative" id="hero-img">
+                <div class="bg-gray-50 rounded-[3rem] p-4 relative overflow-hidden group">
+                    <div class="img-reveal-container">
+                         <img src="images/217644eebdb82cb7c6d940a49aef0baf.jpg" alt="YouTube Growth" class="rounded-[2rem] shadow-2xl">
+                    </div>
+                    <div class="absolute -bottom-4 -left-4 bg-white p-6 rounded-3xl shadow-2xl animate-bounce duration-[4000ms]">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-green-100 text-green-600 rounded-2xl flex items-center justify-center">
+                                <i class="fa-solid fa-chart-line text-xl"></i>
+                            </div>
+                            <div>
+                                <p class="text-[10px] text-gray-400 font-bold uppercase tracking-widest">Status</p>
+                                <p class="text-lg font-black text-gray-900">+100% Organic</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Core Features -->
+    <section class="py-20 bg-gray-50/50 border-y border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-10">
+            <div class="flex items-center gap-5 bg-white p-8 rounded-[2rem] shadow-sm border border-gray-50 gsap-reveal">
+                <div class="w-12 h-12 bg-red-50 text-red-600 rounded-xl flex items-center justify-center"><i class="fa-solid fa-circle-check text-xl"></i></div>
+                <span class="font-extrabold text-lg tracking-tight">Professional Optimization</span>
+            </div>
+            <div class="flex items-center gap-5 bg-white p-8 rounded-[2rem] shadow-sm border border-gray-50 gsap-reveal">
+                <div class="w-12 h-12 bg-red-50 text-red-600 rounded-xl flex items-center justify-center"><i class="fa-solid fa-circle-check text-xl"></i></div>
+                <span class="font-extrabold text-lg tracking-tight">Data-Driven Strategy</span>
+            </div>
+            <div class="flex items-center gap-5 bg-white p-8 rounded-[2rem] shadow-sm border border-gray-50 gsap-reveal">
+                <div class="w-12 h-12 bg-red-50 text-red-600 rounded-xl flex items-center justify-center"><i class="fa-solid fa-circle-check text-xl"></i></div>
+                <span class="font-extrabold text-lg tracking-tight">Organic Promotion</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio -->
+    <section id="portfolio" class="py-32 bg-white">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-20 gsap-reveal">
+                <h2 class="text-4xl md:text-6xl font-black tracking-tighter mb-6">Featured Projects</h2>
+                <p class="text-gray-500 max-w-2xl mx-auto text-lg leading-relaxed">A showcase of our best work in branding, SEO, and organic growth across various niches.</p>
+            </div>
+            <div id="portfolio-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Items with img-reveal-container added for design -->
+                <div class="group relative rounded-[2rem] aspect-video bg-gray-100 img-reveal-container gsap-reveal">
+                    <img src="images/2-BLzxhIqS.png" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" alt="Analytics 1">
+                    <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition duration-500 flex items-center justify-center backdrop-blur-sm">
+                        
+                    </div>
+                </div>
+                <div class="group relative rounded-[2rem] aspect-video bg-gray-100 img-reveal-container gsap-reveal">
+                    <img src="images/3-CnY1QPsj.jpg" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" alt="Analytics 2">
+                    <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition duration-500 flex items-center justify-center backdrop-blur-sm">
+                       
+                    </div>
+                </div>
+                <div class="group relative rounded-[2rem] aspect-video bg-gray-100 img-reveal-container gsap-reveal">
+                    <img src="images/1-B6_vCRYy.jpg" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" alt="Analytics 3">
+                    <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition duration-500 flex items-center justify-center backdrop-blur-sm">
+                      
+                    </div>
+                </div>
+                <div class="group relative rounded-[2rem] aspect-video bg-gray-100 img-reveal-container gsap-reveal">
+                    <img src="images/1-g1gp6Mkx.png" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" alt="Analytics 4">
+                    <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition duration-500 flex items-center justify-center backdrop-blur-sm">
+                        
+                    </div>
+                </div>
+                
+                <div class="portfolio-item-hidden group relative rounded-[2rem] aspect-video bg-gray-100 img-reveal-container gsap-reveal">
+                    <img src="images/2-BOkS5vxJ.png" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" alt="Analytics 5">
+                    <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition duration-500 flex items-center justify-center backdrop-blur-sm">
+                        
+                    </div>
+                </div>
+                
+                <div class="portfolio-item-hidden group relative rounded-[2rem] aspect-video bg-gray-100 img-reveal-container gsap-reveal">
+                    <img src="images/3-C39bBbv5 (1).png" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" alt="Analytics 6">
+                    <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition duration-500 flex items-center justify-center backdrop-blur-sm">
+                        
+                    </div>
+                </div>
+                
+                <div class="portfolio-item-hidden group relative rounded-[2rem] aspect-video bg-gray-100 img-reveal-container gsap-reveal">
+                    <img src="images/3-C39bBbv5.png" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" alt="Analytics 7">
+                    <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition duration-500 flex items-center justify-center backdrop-blur-sm">
+                        
+                    </div>
+                </div>
+
+                <div class="portfolio-item-hidden group relative rounded-[2rem] aspect-video bg-gray-100 img-reveal-container gsap-reveal">
+                    <img src="images/4-lc9rMgmq.jpg" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" alt="Analytics 8">
+                    <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition duration-500 flex items-center justify-center backdrop-blur-sm">
+                        
+                    </div>
+                </div>
+
+                <div class="portfolio-item-hidden group relative rounded-[2rem] aspect-video bg-gray-100 img-reveal-container gsap-reveal">
+                    <img src="images/5-Bxr0-6rI.jpg" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" alt="Analytics 9">
+                    <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition duration-500 flex items-center justify-center backdrop-blur-sm">
+                        
+                    </div>
+                </div>
+
+                <div class="portfolio-item-hidden group relative rounded-[2rem] aspect-video bg-gray-100 img-reveal-container gsap-reveal">
+                    <img src="images/6-BGy5BuhU.jpg" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" alt="Analytics 10">
+                    <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition duration-500 flex items-center justify-center backdrop-blur-sm">
+                        
+                    </div>
+                </div>
+
+            
+            </div>
+            <div id="see-more-container" class="text-center mt-16 gsap-reveal">
+                <button id="see-more-btn" class="px-10 py-4 border-2 border-red-600 text-red-600 font-black rounded-2xl hover:bg-red-600 hover:text-white transition uppercase tracking-widest text-sm">See More Projects</button>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const seeMoreBtn = document.getElementById('see-more-btn');
+            const hiddenItems = document.querySelectorAll('.portfolio-item-hidden');
+            let isExpanded = false;
+
+            seeMoreBtn.addEventListener('click', function() {
+                isExpanded = !isExpanded;
+                hiddenItems.forEach(item => {
+                    if (isExpanded) {
+                        item.style.display = 'block';
+                        item.style.animation = 'fadeIn 0.5s ease-in';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+                seeMoreBtn.textContent = isExpanded ? 'Show Less Projects' : 'See More Projects';
+            });
+        });
+    </script>
+
+    <style>
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .portfolio-item-hidden {
+            display: none;
+        }
+    </style>
+
+    <!-- Services / Pricing -->
+    <section id="services" class="py-32 bg-gray-50/50">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-24 gsap-reveal">
+                <h2 class="text-4xl md:text-6xl font-black tracking-tighter mb-6">Premium Services</h2>
+                <p class="text-gray-500 text-lg">Elevate your channel with our professional SEO and growth packages.</p>
+            </div>
+
+            <!-- SEO Packages -->
+            <div class="mb-32">
+                <h3 class="text-3xl font-black mb-12 flex items-center gap-4 tracking-tight gsap-reveal">
+                    <span class="w-12 h-12 bg-red-600 text-white rounded-2xl flex items-center justify-center text-xl shadow-lg shadow-red-200">01</span>
+                    YouTube SEO Packages
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                    <!-- Basic -->
+                    <div class="pricing-card bg-white p-10 rounded-[2.5rem] flex flex-col gsap-reveal">
+                        <h4 class="text-2xl font-black mb-2 text-gray-900">Basic</h4>
+                        <div class="mb-8"><span class="text-5xl font-black text-gray-900">$100</span><span class="text-gray-400 font-bold"> /pkg</span></div>
+                        <ul class="space-y-5 mb-10 flex-grow text-gray-500 font-medium">
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-red-600"></i> 5 Videos Optimization</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-red-600"></i> Titles, Tags, Descriptions</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-red-600"></i> Keywords Research</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-red-600"></i> Organic Promotion</li>
+                        </ul>
+                        <a href="#contact" class="w-full py-4 text-center bg-gray-50 font-black rounded-2xl hover:bg-red-600 hover:text-white transition">Choose Plan</a>
+                    </div>
+                    <!-- Standard -->
+                    <div class="pricing-card bg-white p-10 rounded-[2.5rem] shadow-2xl border-2 border-red-600 relative flex flex-col scale-105 z-10 gsap-reveal">
+                        <span class="absolute -top-5 left-1/2 -translate-x-1/2 bg-red-600 text-white px-6 py-2 rounded-full text-[10px] font-black uppercase tracking-[0.2em]">Most Popular</span>
+                        <h4 class="text-2xl font-black mb-2 text-gray-900">Standard</h4>
+                        <div class="mb-8"><span class="text-5xl font-black text-gray-900">$200</span><span class="text-gray-400 font-bold"> /pkg</span></div>
+                        <ul class="space-y-5 mb-10 flex-grow text-gray-500 font-medium">
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-red-600"></i> 10 Videos Optimization</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-red-600"></i> Full Meta Tag Optimization</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-red-600"></i> Playlist & Homepage Setup</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-red-600"></i> Advanced Research</li>
+                        </ul>
+                        <a href="#contact" class="w-full py-4 text-center bg-red-600 text-white font-black rounded-2xl hover:bg-red-700 transition btn-premium shadow-xl shadow-red-200">Choose Plan</a>
+                    </div>
+                    <!-- Premium -->
+                    <div class="pricing-card bg-white p-10 rounded-[2.5rem] flex flex-col gsap-reveal">
+                        <h4 class="text-2xl font-black mb-2 text-gray-900">Premium</h4>
+                        <div class="mb-8"><span class="text-5xl font-black text-gray-900">$400</span><span class="text-gray-400 font-bold"> /pkg</span></div>
+                        <ul class="space-y-5 mb-10 flex-grow text-gray-500 font-medium">
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-red-600"></i> 20 Videos Optimization</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-red-600"></i> Detailed Growth Reporting</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-red-600"></i> Homepage & Logo Audit</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-red-600"></i> Priority Support</li>
+                        </ul>
+                        <a href="#contact" class="w-full py-4 text-center bg-gray-50 font-black rounded-2xl hover:bg-red-600 hover:text-white transition">Choose Plan</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Growth & Monetization -->
+            <div class="mb-32">
+                <h3 class="text-3xl font-black mb-12 flex items-center gap-4 tracking-tight gsap-reveal">
+                    <span class="w-12 h-12 bg-red-600 text-white rounded-2xl flex items-center justify-center text-xl shadow-lg shadow-red-200">02</span>
+                    Growth & Monetization
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                    <div class="pricing-card bg-white p-10 rounded-[2.5rem] flex flex-col gsap-reveal">
+                        <h4 class="text-2xl font-black mb-2 text-gray-900">Subscribers</h4>
+                        <div class="mb-8"><span class="text-5xl font-black text-gray-900">$350</span></div>
+                        <ul class="space-y-5 mb-10 flex-grow text-gray-500 font-medium">
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-red-600"></i> 1000 Organic Subscribers</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-red-600"></i> Full Professional Setup</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-red-600"></i> Complete Profile SEO</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-red-600"></i> Targeted Audience Reach</li>
+                        </ul>
+                        <a href="#contact" class="w-full py-4 text-center bg-gray-50 font-black rounded-2xl hover:bg-red-600 hover:text-white transition">Get Started</a>
+                    </div>
+                    <div class="pricing-card bg-white p-10 rounded-[2.5rem] shadow-2xl border-2 border-red-600 relative flex flex-col scale-105 z-10 gsap-reveal">
+                        <span class="absolute -top-5 left-1/2 -translate-x-1/2 bg-red-600 text-white px-6 py-2 rounded-full text-[10px] font-black uppercase tracking-[0.2em]">Ultimate Goal</span>
+                        <h4 class="text-2xl font-black mb-2 text-gray-900">Full Monetization</h4>
+                        <div class="mb-8"><span class="text-5xl font-black text-gray-900">$700</span></div>
+                        <ul class="space-y-5 mb-10 flex-grow text-gray-500 font-medium">
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-red-600"></i> 1,000 Real Subscribers</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-red-600"></i> 4,000 Watch Hours</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-red-600"></i> Complete Organic Roadmap</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-red-600"></i> Safety Guaranteed</li>
+                        </ul>
+                        <a href="#contact" class="w-full py-4 text-center bg-red-600 text-white font-black rounded-2xl hover:bg-red-700 transition btn-premium shadow-xl shadow-red-200">Get Started</a>
+                    </div>
+                    <div class="pricing-card bg-white p-10 rounded-[2.5rem] flex flex-col gsap-reveal">
+                        <h4 class="text-2xl font-black mb-2 text-gray-900">Branding</h4>
+                        <div class="mb-8"><span class="text-5xl font-black text-gray-900">$300</span></div>
+                        <ul class="space-y-5 mb-10 flex-grow text-gray-500 font-medium">
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-red-600"></i> Custom Logo & Banner</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-red-600"></i> 5 Video SEO Optimizations</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-red-600"></i> Professional Aesthetics</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-red-600"></i> Brand Strategy Guide</li>
+                        </ul>
+                        <a href="#contact" class="w-full py-4 text-center bg-gray-50 font-black rounded-2xl hover:bg-red-600 hover:text-white transition">Get Started</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Watch Time Packages -->
+            <div class="mb-32">
+                <h3 class="text-3xl font-black mb-12 flex items-center gap-4 tracking-tight gsap-reveal">
+                    <span class="w-12 h-12 bg-red-600 text-white rounded-2xl flex items-center justify-center text-xl shadow-lg shadow-red-200">03</span>
+                    Watch Time Boosters
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                    <div class="pricing-card bg-white p-10 rounded-[2.5rem] flex flex-col gsap-reveal">
+                        <h4 class="text-2xl font-black mb-2 text-gray-900">1000 Hours</h4>
+                        <div class="mb-8"><span class="text-5xl font-black text-gray-900">$170</span></div>
+                        <ul class="space-y-5 mb-10 flex-grow text-gray-500 font-medium">
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-red-600"></i> Organic Growth Methods</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-red-600"></i> Safe & Secure Delivery</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-red-600"></i> Analytics Proven Results</li>
+                        </ul>
+                        <a href="#contact" class="w-full py-4 text-center bg-gray-50 font-black rounded-2xl hover:bg-red-600 hover:text-white transition">Select Tier</a>
+                    </div>
+                    <div class="pricing-card bg-white p-10 rounded-[2.5rem] flex flex-col gsap-reveal">
+                        <h4 class="text-2xl font-black mb-2 text-gray-900">2000 Hours</h4>
+                        <div class="mb-8"><span class="text-5xl font-black text-gray-900">$300</span></div>
+                        <ul class="space-y-5 mb-10 flex-grow text-gray-500 font-medium">
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-red-600"></i> Double Progress Speed</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-red-600"></i> Retention Optimized</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-red-600"></i> Full Security Compliance</li>
+                        </ul>
+                        <a href="#contact" class="w-full py-4 text-center bg-gray-50 font-black rounded-2xl hover:bg-red-600 hover:text-white transition">Select Tier</a>
+                    </div>
+                    <div class="pricing-card bg-slate-900 text-white p-10 rounded-[2.5rem] shadow-2xl flex flex-col relative overflow-hidden gsap-reveal">
+                        <div class="absolute top-0 right-0 p-6 opacity-10"><i class="fa-solid fa-bolt text-7xl"></i></div>
+                        <h4 class="text-2xl font-black mb-2">4000 Hours</h4>
+                        <div class="mb-8"><span class="text-5xl font-black text-white">$500</span></div>
+                        <ul class="space-y-5 mb-10 flex-grow text-slate-400 font-medium">
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-red-500"></i> Ultimate Monetization Key</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-red-500"></i> 100% Real Retention</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-red-500"></i> Lifetime Safety Guarantee</li>
+                        </ul>
+                        <a href="#contact" class="w-full py-4 text-center bg-white text-black font-black rounded-2xl hover:bg-red-600 hover:text-white transition">Unlock Fast</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Thumbnail Packages -->
+            <div>
+                <h3 class="text-3xl font-black mb-12 flex items-center gap-4 tracking-tight gsap-reveal">
+                    <span class="w-12 h-12 bg-red-600 text-white rounded-2xl flex items-center justify-center text-xl shadow-lg shadow-red-200">04</span>
+                    Thumbnails & CTR Design
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                    <div class="pricing-card bg-white p-10 rounded-[2.5rem] flex flex-col gsap-reveal">
+                        <h4 class="text-2xl font-black mb-2 text-gray-900">5 Pack</h4>
+                        <div class="mb-8"><span class="text-5xl font-black text-gray-900">$75</span></div>
+                        <ul class="space-y-5 mb-10 flex-grow text-gray-500 font-medium">
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-red-600"></i> High CTR Concepts</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-red-600"></i> A/B Testing Friendly</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-red-600"></i> 48h Turnaround</li>
+                        </ul>
+                        <a href="#contact" class="w-full py-4 text-center bg-gray-50 font-black rounded-2xl hover:bg-red-600 hover:text-white transition">Order Now</a>
+                    </div>
+                    <div class="pricing-card bg-white p-10 rounded-[2.5rem] shadow-2xl border-2 border-red-600 relative flex flex-col scale-105 z-10 gsap-reveal">
+                        <span class="absolute -top-5 left-1/2 -translate-x-1/2 bg-red-600 text-white px-6 py-2 rounded-full text-[10px] font-black uppercase tracking-[0.2em]">High Performance</span>
+                        <h4 class="text-2xl font-black mb-2 text-gray-900">10 Pack</h4>
+                        <div class="mb-8"><span class="text-5xl font-black text-gray-900">$150</span></div>
+                        <ul class="space-y-5 mb-10 flex-grow text-gray-500 font-medium">
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-red-600"></i> Premium Batch Design</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-red-600"></i> Brand-Consistent Style</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-red-600"></i> Unlimited Revisions</li>
+                        </ul>
+                        <a href="#contact" class="w-full py-4 text-center bg-red-600 text-white font-black rounded-2xl hover:bg-red-700 transition btn-premium shadow-xl shadow-red-200">Order Now</a>
+                    </div>
+                    <div class="pricing-card bg-white p-10 rounded-[2.5rem] flex flex-col gsap-reveal">
+                        <h4 class="text-2xl font-black mb-2 text-gray-900">20 Pack</h4>
+                        <div class="mb-8"><span class="text-5xl font-black text-gray-900">$300</span></div>
+                        <ul class="space-y-5 mb-10 flex-grow text-gray-500 font-medium">
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-red-600"></i> Full Month Supply</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-red-600"></i> Narrative-Driven Design</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-red-600"></i> Priority Artist Access</li>
+                        </ul>
+                        <a href="#contact" class="w-full py-4 text-center bg-gray-50 font-black rounded-2xl hover:bg-red-600 hover:text-white transition">Order Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Me -->
+    <section id="about" class="py-32 bg-white">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex flex-col lg:flex-row gap-20 items-center">
+                <div class="lg:w-2/5 gsap-reveal">
+                    <div class="relative group">
+                        <div class="absolute -top-6 -left-6 w-full h-full border-4 border-red-600 rounded-[3rem] transition-transform group-hover:scale-105 duration-700"></div>
+                        <div class="img-reveal-container rounded-[3rem]">
+                            <img src="images/IMG-20260310-WA0014.jpg" alt="Arafat Ahmed " class="relative rounded-[3rem] shadow-2xl grayscale group-hover:grayscale-0 transition duration-700">
+                        </div>
+                    </div>
+                </div>
+                <div class="lg:w-3/5 gsap-reveal">
+                    <span class="text-red-600 font-black uppercase tracking-[0.3em] text-[10px] mb-6 block">Founder & CEO</span>
+                    <h2 class="text-5xl md:text-6xl font-black mb-8 tracking-tighter">Arafat Ahmed </h2>
+                    <p class="text-xl text-gray-500 leading-relaxed mb-8">
+                        Hello 👋, I’m Arafat Ahmed , a digital marketing and YouTube strategist with a journey that began in 2020. Since then, I have been dedicated to continuous learning and applying innovative strategies to help creators dominate the platform.
+                    </p>
+                    <p class="text-gray-500 mb-10 leading-relaxed">
+                        Our mission goes beyond delivering services—we aim to build long-term trust, meaningful partnerships, and sustainable success for every brand we work with. Today, I lead a team of 15+ experts focused on overcoming digital challenges for our clients.
+                    </p>
+                    <div class="grid grid-cols-2 gap-8 mb-12">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-red-50 rounded-2xl flex items-center justify-center text-red-600 shadow-sm"><i class="fa-solid fa-check"></i></div>
+                            <span class="font-bold text-lg">6+ Years Exp.</span>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-red-50 rounded-2xl flex items-center justify-center text-red-600 shadow-sm"><i class="fa-solid fa-check"></i></div>
+                            <span class="font-bold text-lg">Expert Team</span>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-5">
+                        <a href="#contact" class="px-10 py-5 bg-red-600 text-white font-black rounded-2xl btn-premium shadow-xl shadow-red-100">Let's Talk</a>
+                        <a href="#portfolio" class="px-10 py-5 border-2 border-gray-100 font-black rounded-2xl hover:bg-gray-50 transition">View Work</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+  
+    <!-- Team Section -->
+    <section id="team" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold mb-4">Meet The Team</h2>
+                <p class="text-gray-600">A dedicated group of digital experts passionate about growing your online presence.</p>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-12">
+                <!-- CEO -->
+                <div class="text-center group">
+                    <div class="w-40 h-40 bg-gray-200 rounded-full mx-auto mb-6 overflow-hidden border-4 border-red-500 shadow-lg group-hover:scale-105 transition-transform">
+                        <img src="C:\Users\User\Desktop\Rifat bhai\IMG-20260310-WA0014.jpg" alt="Emran" class="w-full h-full object-cover">
+                    </div>
+                    <h4 class="font-bold text-xl">Arafat ahmed</h4>
+                    <p class="text-sm text-red-600 uppercase font-bold tracking-wider">Founder & CEO</p>
+                </div>
+                <!-- Member 1 -->
+                <div class="text-center group">
+                    <div class="w-40 h-40 bg-gray-200 rounded-full mx-auto mb-6 overflow-hidden border-4 border-red-500 shadow-lg group-hover:scale-105 transition-transform">
+                        <img src="C:\Users\User\Desktop\Rifat bhai\IMG-20260310-WA0015.jpg" alt="Naiyeem Hasan Niloy" class="w-full h-full object-cover">
+                    </div>
+                    <h4 class="font-bold text-xl">Emran hossen</h4>
+                    <p class="text-sm text-gray-500">Zoom meeting specialist</p>
+                </div>
+                <!-- Member 2 -->
+                <div class="text-center group">
+                    <div class="w-40 h-40 bg-gray-200 rounded-full mx-auto mb-6 overflow-hidden shadow-md group-hover:scale-105 transition-transform">
+                        <img src="C:\Users\User\Desktop\Rifat bhai\IMG-20260310-WA0016.jpg" alt="Liton Ahmed" class="w-full h-full object-cover">
+                    </div>
+                    <h4 class="font-bold text-xl">Liton Ahmed</h4>
+                    <p class="text-sm text-gray-500">Google Ads Expert</p>
+                </div>
+                <!-- Member 3 -->
+                <div class="text-center group">
+                    <div class="w-40 h-40 bg-gray-200 rounded-full mx-auto mb-6 overflow-hidden shadow-md group-hover:scale-105 transition-transform">
+                        <img src="C:\Users\User\Desktop\Rifat bhai\IMG-20260310-WA0023.jpg" alt="Ekram Hossen" class="w-full h-full object-cover">
+                    </div>
+                    <h4 class="font-bold text-xl">Ekram Hossen</h4>
+                    <p class="text-sm text-gray-500">Facebook Ads Expert</p>
+                </div>
+                <!-- Member 4 -->
+                <div class="text-center group">
+                    <div class="w-40 h-40 bg-gray-200 rounded-full mx-auto mb-6 overflow-hidden shadow-md group-hover:scale-105 transition-transform">
+                        <img src="C:\Users\User\Desktop\Rifat bhai\IMG-20260310-WA0020.jpg" alt="Efran Hossen" class="w-full h-full object-cover">
+                    </div>
+                    <h4 class="font-bold text-xl">Efran Hossen</h4>
+                    <p class="text-sm text-gray-500">Video Editor</p>
+                </div>
+                <!-- Member 5 -->
+                <div class="text-center group">
+                    <div class="w-40 h-40 bg-gray-200 rounded-full mx-auto mb-6 overflow-hidden shadow-md group-hover:scale-105 transition-transform">
+                        <img src="C:\Users\User\Desktop\Rifat bhai\IMG-20260310-WA0013.jpg" alt="Sagor Ahmed" class="w-full h-full object-cover">
+                    </div>
+                    <h4 class="font-bold text-xl">Sagor Ahmed</h4>
+                    <p class="text-sm text-gray-500">Graphic Designer</p>
+                </div>
+                 <div class="text-center group">
+                    <div class="w-40 h-40 bg-gray-200 rounded-full mx-auto mb-6 overflow-hidden shadow-md group-hover:scale-105 transition-transform">
+                        <img src="C:\Users\User\Desktop\Rifat bhai\IMG-20260310-WA0022.jpg" alt="Shanaj Manna" class="w-full h-full object-cover">
+                    </div>
+                    <h4 class="font-bold text-xl">Shanaj Manna</h4>
+                    <p class="text-sm text-gray-500">YT Growth Specialist</p>
+                </div>
+                <div class="text-center group">
+                    <div class="w-40 h-40 bg-gray-200 rounded-full mx-auto mb-6 overflow-hidden shadow-md group-hover:scale-105 transition-transform">
+                        <img src="C:\Users\User\Desktop\Rifat bhai\IMG-20260310-WA0019.jpg" alt="Marzan Ahmed" class="w-full h-full object-cover">
+                    </div>
+                    <h4 class="font-bold text-xl">Marzan Ahmed</h4>
+                    <p class="text-sm text-gray-500">YouTube Specialist</p>
+                </div>
+                <!-- Additional Member 1 -->
+                <div class="text-center group">
+                    <div class="w-40 h-40 bg-gray-200 rounded-full mx-auto mb-6 overflow-hidden shadow-md group-hover:scale-105 transition-transform">
+                        <img src="C:\Users\User\Desktop\Rifat bhai\IMG-20260310-WA0017.jpg" alt="Ayesha Siddika" class="w-full h-full object-cover">
+                    </div>
+                    <h4 class="font-bold text-xl">Ayesha Siddika</h4>
+                    <p class="text-sm text-gray-500">Content Strategist</p>
+                </div>
+                <!-- Additional Member 2 -->
+                <div class="text-center group">
+                    <div class="w-40 h-40 bg-gray-200 rounded-full mx-auto mb-6 overflow-hidden shadow-md group-hover:scale-105 transition-transform">
+                        <img src="C:\Users\User\Desktop\Rifat bhai\IMG-20260310-WA0018.jpg" alt="Tanvir Hasan" class="w-full h-full object-cover">
+                    </div>
+                    <h4 class="font-bold text-xl">Tanvir Hasan</h4>
+                    <p class="text-sm text-gray-500">SEO Specialist</p>
+                </div>
+                <!-- Additional Member 3 -->
+                <div class="text-center group">
+                    <div class="w-40 h-40 bg-gray-200 rounded-full mx-auto mb-6 overflow-hidden shadow-md group-hover:scale-105 transition-transform">
+                        <img src="C:\Users\User\Desktop\Rifat bhai\IMG-20260310-WA0021.jpg" alt="Rahat Kabir" class="w-full h-full object-cover">
+                    </div>
+                    <h4 class="font-bold text-xl">Rahat Kabir</h4>
+                    <p class="text-sm text-gray-500">Script Writer</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+<section id="meetings" class="py-20 bg-white border-b border-gray-50">
+    <div class="max-w-7xl mx-auto px-4">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl md:text-5xl font-black tracking-tighter mb-4">Strategy Sessions</h2>
+            <p class="text-gray-500 text-lg max-w-2xl mx-auto">Behind the scenes: Brainstorming roadmaps with our global partners.</p>
+        </div>
+        
+        <div class="relative group">
+            <button onclick="document.getElementById('meeting-carousel').scrollBy({left: -350, behavior: 'smooth'})" 
+                class="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-4 z-20 bg-white shadow-xl rounded-full w-12 h-12 flex items-center justify-center text-gray-800 hover:bg-red-600 hover:text-white transition-all opacity-0 group-hover:opacity-100 hidden md:flex border border-gray-100">
+                <i class="fa-solid fa-chevron-left"></i>
+            </button>
+            
+            <button onclick="document.getElementById('meeting-carousel').scrollBy({left: 350, behavior: 'smooth'})" 
+                class="absolute right-0 top-1/2 -translate-y-1/2 translate-x-4 z-20 bg-white shadow-xl rounded-full w-12 h-12 flex items-center justify-center text-gray-800 hover:bg-red-600 hover:text-white transition-all opacity-0 group-hover:opacity-100 hidden md:flex border border-gray-100">
+                <i class="fa-solid fa-chevron-right"></i>
+            </button>
+
+            <div id="meeting-carousel" class="meeting-flex-container gap-6 overflow-x-auto snap-x snap-mandatory scroll-smooth py-8 px-2 no-scrollbar">
+                
+                <div class="card-item snap-center shrink-0">
+                    <div class="h-full bg-white rounded-3xl border border-gray-100 shadow-md overflow-hidden hover:shadow-xl transition-all duration-500 hover:-translate-y-2 group/card">
+                        <div class="aspect-video-custom bg-gray-100 overflow-hidden cursor-pointer" onclick="openFullImg(this.querySelector('img').src)">
+                            <img src="images/IMG-20260310-WA0002.jpg" class="w-full h-full object-cover transition-transform duration-700 group-hover/card:scale-110" alt="Strategy">
+                        </div>
+                        <div class="p-6">
+                            <p class="text-[10px] font-bold text-red-600 uppercase tracking-widest mb-1">USA Market</p>
+                            <h4 class="font-bold text-gray-900 text-lg leading-tight"></h4>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-item snap-center shrink-0">
+                    <div class="h-full bg-white rounded-3xl border border-gray-100 shadow-md overflow-hidden hover:shadow-xl transition-all duration-500 hover:-translate-y-2 group/card">
+                        <div class="aspect-video-custom bg-gray-100 overflow-hidden cursor-pointer" onclick="openFullImg(this.querySelector('img').src)">
+                            <img src="images/IMG-20260310-WA0003.jpg" class="w-full h-full object-cover transition-transform duration-700 group-hover/card:scale-110" alt="Strategy">
+                        </div>
+                        <div class="p-6">
+                            <p class="text-[10px] font-bold text-red-600 uppercase tracking-widest mb-1">UK Client</p>
+                            <h4 class="font-bold text-gray-900 text-lg leading-tight"></h4>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-item snap-center shrink-0">
+                    <div class="h-full bg-white rounded-3xl border border-gray-100 shadow-md overflow-hidden hover:shadow-xl transition-all duration-500 hover:-translate-y-2 group/card">
+                        <div class="aspect-video-custom bg-gray-100 overflow-hidden cursor-pointer" onclick="openFullImg(this.querySelector('img').src)">
+                            <img src="images/IMG-20260310-WA0004.jpg" class="w-full h-full object-cover transition-transform duration-700 group-hover/card:scale-110" alt="Strategy">
+                        </div>
+                        <div class="p-6">
+                            <p class="text-[10px] font-bold text-red-600 uppercase tracking-widest mb-1">Australia</p>
+                            <h4 class="font-bold text-gray-900 text-lg leading-tight"></h4>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-item snap-center shrink-0">
+                    <div class="h-full bg-white rounded-3xl border border-gray-100 shadow-md overflow-hidden hover:shadow-xl transition-all duration-500 hover:-translate-y-2 group/card">
+                        <div class="aspect-video-custom bg-gray-100 overflow-hidden cursor-pointer" onclick="openFullImg(this.querySelector('img').src)">
+                            <img src="images/IMG-20260310-WA0005.jpg" class="w-full h-full object-cover transition-transform duration-700 group-hover/card:scale-110" alt="Strategy">
+                        </div>
+                        <div class="p-6">
+                            <p class="text-[10px] font-bold text-red-600 uppercase tracking-widest mb-1">UAE Client</p>
+                            <h4 class="font-bold text-gray-900 text-lg leading-tight"></h4>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="card-item snap-center shrink-0">
+                    <div class="h-full bg-white rounded-3xl border border-gray-100 shadow-md overflow-hidden hover:shadow-xl transition-all duration-500 hover:-translate-y-2 group/card">
+                        <div class="aspect-video-custom bg-gray-100 overflow-hidden cursor-pointer" onclick="openFullImg(this.querySelector('img').src)">
+                            <img src="images/IMG-20260310-WA0006.jpg" class="w-full h-full object-cover transition-transform duration-700 group-hover/card:scale-110" alt="Strategy">
+                        </div>
+                        <div class="p-6">
+                            <p class="text-[10px] font-bold text-red-600 uppercase tracking-widest mb-1">Australia</p>
+                            <h4 class="font-bold text-gray-900 text-lg leading-tight"></h4>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-item snap-center shrink-0">
+                    <div class="h-full bg-white rounded-3xl border border-gray-100 shadow-md overflow-hidden hover:shadow-xl transition-all duration-500 hover:-translate-y-2 group/card">
+                        <div class="aspect-video-custom bg-gray-100 overflow-hidden cursor-pointer" onclick="openFullImg(this.querySelector('img').src)">
+                            <img src="images/IMG-20260310-WA0007.jpg" class="w-full h-full object-cover transition-transform duration-700 group-hover/card:scale-110" alt="Strategy">
+                        </div>
+                        <div class="p-6">
+                            <p class="text-[10px] font-bold text-red-600 uppercase tracking-widest mb-1">Denmark</p>
+                            <h4 class="font-bold text-gray-900 text-lg leading-tight"></h4>
+                        </div>
+                    </div>
+                </div>
+
+               
+                </div>
+        </div>
+    </div>
+</section>
+
+<div id="imageModal" class="fixed inset-0 z-[100] hidden bg-black/95 flex items-center justify-center p-4">
+    <button onclick="closeFullImg()" class="absolute top-6 right-6 text-white text-4xl hover:text-red-600 transition-colors">
+        <i class="fa-solid fa-xmark"></i>
+    </button>
+    <img id="modalImage" src="" class="max-w-full max-h-full rounded-lg shadow-2xl" alt="Full View">
+</div>
+
+<style>
+    /* 1. Force the layout even if Tailwind fails */
+    .meeting-flex-container {
+        display: flex !important;
+        align-items: stretch;
+    }
+
+    /* 2. Professional Card Sizing */
+    .card-item {
+        /* Mobile: show 1.2 cards */
+        min-width: 80%; 
+    }
+
+    @media (min-width: 768px) {
+        .card-item {
+            /* Tablet: show 2.5 cards */
+            min-width: 40%;
+        }
+    }
+
+    @media (min-width: 1024px) {
+        .card-item {
+            /* Desktop: show exactly 3.2 cards (looks professional) */
+            min-width: 30%;
+        }
+    }
+
+    /* 3. Image Height Control */
+    .aspect-video-custom {
+        width: 100%;
+        height: 220px; /* Fixed height for a sleek look */
+    }
+
+    /* 4. Scrollbar Hiding */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    
+    /* Extra Utility for the Modal */
+    .cursor-pointer { cursor: pointer; }
+</style>
+
+<script>
+    function openFullImg(src) {
+        const modal = document.getElementById('imageModal');
+        const modalImg = document.getElementById('modalImage');
+        modal.classList.remove('hidden');
+        modalImg.src = src;
+        document.body.style.overflow = 'hidden'; // Stop scrolling behind image
+    }
+
+    function closeFullImg() {
+        const modal = document.getElementById('imageModal');
+        modal.classList.add('hidden');
+        document.body.style.overflow = 'auto'; // Restore scrolling
+    }
+
+    // Close on click outside the image
+    document.getElementById('imageModal').addEventListener('click', function(e) {
+        if (e.target === this) closeFullImg();
+    });
+</script>
+
+ <style>
+    /* Handing the visibility via opacity for a smooth fade effect */
+    .testimonial-slide {
+        display: none;
+        opacity: 0;
+        transition: opacity 0.5s ease-in-out;
+    }
+    .testimonial-slide.active {
+        display: flex;
+        opacity: 1;
+    }
+</style>
+
+<style>
+    /* Essential CSS for the carousel to function */
+    .testimonial-slide {
+        display: none; 
+        opacity: 0;
+        transition: opacity 0.5s ease-in-out;
+    }
+    .testimonial-slide.active {
+        display: flex;
+        opacity: 1;
+    }
+</style>
+
+<style>
+    /* Essential CSS for the carousel to function */
+    .testimonial-slide {
+        display: none; 
+        opacity: 0;
+        transition: opacity 0.5s ease-in-out;
+    }
+    .testimonial-slide.active {
+        display: flex;
+        opacity: 1;
+    }
+</style>
+
+<section id="reviews" class="py-32 bg-gray-50/50">
+    <div class="max-w-5xl mx-auto px-4">
+        <div class="text-center mb-24">
+            <h2 class="text-4xl md:text-6xl font-black tracking-tighter mb-6">Success Stories</h2>
+            <div class="w-24 h-2 bg-red-600 mx-auto rounded-full shadow-lg shadow-red-200"></div>
+        </div>
+
+        <div class="relative group">
+            <div id="testimonial-wrapper" class="relative bg-white rounded-[3rem] shadow-2xl overflow-hidden min-h-[450px] md:min-h-[400px]">
+                
+                <div class="testimonial-slide active flex-col md:flex-row items-stretch min-h-[400px]">
+                    <div class="md:w-2/5 bg-red-600 flex items-center justify-center p-12">
+                        <div class="relative">
+                            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=400&h=400" alt="David Miller" class="w-48 h-48 rounded-full border-8 border-white/20 object-cover shadow-2xl transition-transform hover:scale-110 duration-700">
+                            <div class="absolute -bottom-4 -right-4 bg-white p-4 rounded-full shadow-2xl">
+                                <i class="fa-solid fa-quote-right text-red-600 text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="md:w-3/5 p-12 md:p-20 flex flex-col justify-center">
+                        <div class="flex mb-8 text-yellow-400 gap-1">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-2xl text-gray-700 font-medium italic leading-relaxed mb-10">"Arafat's team completely overhauled my tech channel. Within 3 months, my views doubled and I finally hit the monetization threshold."</p>
+                        <div>
+                            <h4 class="text-2xl font-black text-gray-900 tracking-tight">David Miller</h4>
+                            <p class="text-red-600 font-black uppercase tracking-widest text-[10px]">USA | Tech Enthusiast</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-slide flex-col md:flex-row items-stretch min-h-[400px]">
+                    <div class="md:w-2/5 bg-red-600 flex items-center justify-center p-12">
+                        <div class="relative">
+                            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=400&h=400" alt="Sarah Jenkins" class="w-48 h-48 rounded-full border-8 border-white/20 object-cover shadow-2xl">
+                            <div class="absolute -bottom-4 -right-4 bg-white p-4 rounded-full shadow-2xl">
+                                <i class="fa-solid fa-quote-right text-red-600 text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="md:w-3/5 p-12 md:p-20 flex flex-col justify-center">
+                        <div class="flex mb-8 text-yellow-400 gap-1">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-2xl text-gray-700 font-medium italic leading-relaxed mb-10">"The branding and SEO package was the best investment. My channel looks professional now and I'm ranking for high-volume keywords."</p>
+                        <div>
+                            <h4 class="text-2xl font-black text-gray-900 tracking-tight">Sarah Jenkins</h4>
+                            <p class="text-red-600 font-black uppercase tracking-widest text-[10px]">UK | Lifestyle Creator</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-slide flex-col md:flex-row items-stretch min-h-[400px]">
+                    <div class="md:w-2/5 bg-red-600 flex items-center justify-center p-12">
+                        <div class="relative">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=400&h=400" alt="Marcus Chen" class="w-48 h-48 rounded-full border-8 border-white/20 object-cover shadow-2xl">
+                            <div class="absolute -bottom-4 -right-4 bg-white p-4 rounded-full shadow-2xl">
+                                <i class="fa-solid fa-quote-right text-red-600 text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="md:w-3/5 p-12 md:p-20 flex flex-col justify-center">
+                        <div class="flex mb-8 text-yellow-400 gap-1">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-2xl text-gray-700 font-medium italic leading-relaxed mb-10">"Unbelievable turnaround. My retention rate jumped by 40% after implementing their script structures and editing style."</p>
+                        <div>
+                            <h4 class="text-2xl font-black text-gray-900 tracking-tight">Marcus Chen</h4>
+                            <p class="text-red-600 font-black uppercase tracking-widest text-[10px]">Canada | Gaming Guru</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-slide flex-col md:flex-row items-stretch min-h-[400px]">
+                    <div class="md:w-2/5 bg-red-600 flex items-center justify-center p-12">
+                        <div class="relative">
+                            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=400&h=400" alt="Elena Rodriguez" class="w-48 h-48 rounded-full border-8 border-white/20 object-cover shadow-2xl">
+                            <div class="absolute -bottom-4 -right-4 bg-white p-4 rounded-full shadow-2xl">
+                                <i class="fa-solid fa-quote-right text-red-600 text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="md:w-3/5 p-12 md:p-20 flex flex-col justify-center">
+                        <div class="flex mb-8 text-yellow-400 gap-1">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-2xl text-gray-700 font-medium italic leading-relaxed mb-10">"The best consulting I've ever had. They don't just give advice; they give you a roadmap to 100k subscribers."</p>
+                        <div>
+                            <h4 class="text-2xl font-black text-gray-900 tracking-tight">Elena Rodriguez</h4>
+                            <p class="text-red-600 font-black uppercase tracking-widest text-[10px]">Spain | Travel Vlogger</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <button id="prevBtn" class="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-6 md:-translate-x-20 bg-white hover:bg-red-600 hover:text-white text-gray-800 p-6 rounded-full shadow-2xl transition-all duration-300 z-10 border border-gray-100">
+                <i class="fa-solid fa-chevron-left"></i>
+            </button>
+            <button id="nextBtn" class="absolute right-0 top-1/2 -translate-y-1/2 translate-x-6 md:translate-x-20 bg-white hover:bg-red-600 hover:text-white text-gray-800 p-6 rounded-full shadow-2xl transition-all duration-300 z-10 border border-gray-100">
+                <i class="fa-solid fa-chevron-right"></i>
+            </button>
+
+            <div class="flex justify-center mt-12 gap-4" id="dotContainer">
+                <div class="dot h-2 w-10 bg-red-600 rounded-full cursor-pointer transition-all duration-300"></div>
+                <div class="dot h-2 w-3 bg-gray-200 rounded-full cursor-pointer transition-all duration-300"></div>
+                <div class="dot h-2 w-3 bg-gray-200 rounded-full cursor-pointer transition-all duration-300"></div>
+                <div class="dot h-2 w-3 bg-gray-200 rounded-full cursor-pointer transition-all duration-300"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const slides = document.querySelectorAll('.testimonial-slide');
+    const dots = document.querySelectorAll('.dot');
+    const nextBtn = document.getElementById('nextBtn');
+    const prevBtn = document.getElementById('prevBtn');
+    let currentIndex = 0;
+
+    function showSlide(index) {
+        slides.forEach(slide => slide.classList.remove('active'));
+        dots.forEach(dot => {
+            dot.classList.remove('w-10', 'bg-red-600');
+            dot.classList.add('w-3', 'bg-gray-200');
+        });
+
+        slides[index].classList.add('active');
+        dots[index].classList.add('w-10', 'bg-red-600');
+        dots[index].classList.remove('w-3', 'bg-gray-200');
+    }
+
+    nextBtn.addEventListener('click', () => {
+        currentIndex = (currentIndex + 1) % slides.length;
+        showSlide(currentIndex);
+    });
+
+    prevBtn.addEventListener('click', () => {
+        currentIndex = (currentIndex - 1 + slides.length) % slides.length;
+        showSlide(currentIndex);
+    });
+
+    dots.forEach((dot, i) => {
+        dot.addEventListener('click', () => {
+            currentIndex = i;
+            showSlide(currentIndex);
+        });
+    });
+});
+</script>
+
+<section id="cta-unique-dominating" class="py-32 bg-red-600 text-white relative overflow-hidden">
+    <div class="absolute top-0 right-0 w-96 h-96 bg-white/10 rounded-full -mr-48 -mt-48 blur-3xl pointer-events-none"></div>
+    <div class="absolute bottom-0 left-0 w-96 h-96 bg-black/10 rounded-full -ml-48 -mb-48 blur-3xl pointer-events-none"></div>
+    
+    <div class="max-w-4xl mx-auto px-4 text-center relative z-10">
+        <h2 class="text-5xl md:text-8xl font-black mb-10 tracking-tighter leading-none">Start Dominating.</h2>
+        <p class="text-2xl opacity-90 mb-14 leading-relaxed max-w-2xl mx-auto">
+            Join 1000+ creators who built lasting influence. Let’s grow your reach—together.
+        </p>
+        
+        <div class="flex flex-col sm:flex-row gap-6 justify-center items-center">
+            <a href="#contact" class="px-14 py-6 bg-white text-red-600 font-black rounded-[2rem] text-xl shadow-2xl hover:scale-105 transition-transform duration-300">
+                Get Started Now
+            </a>
+            <a href="#reviews" class="px-14 py-6 border-2 border-white/40 text-white font-black rounded-[2rem] text-xl backdrop-blur-sm hover:bg-white/10 transition-colors duration-300">
+                Success Stories
+            </a>
+        </div>
+        
+        <div class="mt-12 flex flex-wrap justify-center gap-4 text-sm font-bold opacity-70 uppercase tracking-widest">
+            <span>Free Consultation</span>
+            <span class="hidden sm:inline">•</span>
+            <span>Zoom Support</span>
+            <span class="hidden sm:inline">•</span>
+            <span>12H Response</span>
+        </div>
+    </div>
+</section>
+
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-32 bg-white">
+        <div class="max-w-5xl mx-auto px-4 text-center">
+            <h2 class="text-4xl md:text-6xl font-black mb-10 tracking-tighter gsap-reveal">Get In Touch</h2>
+            <p class="text-gray-500 text-lg mb-20 max-w-2xl mx-auto leading-relaxed gsap-reveal">Ready to take your channel to the next level? We respond to all inquiries within 12 hours.</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10 mb-20">
+                <div class="flex flex-col items-center p-12 bg-gray-50 rounded-[3rem] border border-gray-100 hover:shadow-2xl transition-all duration-500 gsap-reveal">
+                    <div class="w-20 h-20 bg-red-50 text-red-600 rounded-3xl flex items-center justify-center mb-10 shadow-sm">
+                        <i class="fa-solid fa-envelope text-3xl"></i>
+                    </div>
+                    <h4 class="text-2xl font-black mb-3">Email Us</h4>
+                    <p class="text-gray-500 font-bold mb-8">arafat.ahmed.bd0001@gmail.com</p>
+                    <a href="mailto:arafat.ahmed.bd0001@gmail.com" class="text-red-600 font-black uppercase tracking-widest text-xs hover:underline">Send Message &rarr;</a>
+                </div>
+                <div class="flex flex-col items-center p-12 bg-gray-50 rounded-[3rem] border border-gray-100 hover:shadow-2xl transition-all duration-500 gsap-reveal">
+                    <div class="w-20 h-20 bg-green-50 text-green-600 rounded-3xl flex items-center justify-center mb-10 shadow-sm">
+                        <i class="fa-brands fa-whatsapp text-4xl"></i>
+                    </div>
+                    <h4 class="text-2xl font-black mb-3">WhatsApp</h4>
+                    <p class="text-gray-500 font-bold mb-8">+8801787464765</p>
+                    <a href="https://wa.me/8801787464765" class="text-green-600 font-black uppercase tracking-widest text-xs hover:underline">Direct Chat &rarr;</a>
+                </div>
+            </div>
+
+            <div class="pt-16 border-t border-gray-100 gsap-reveal">
+                <h4 class="font-black mb-10 text-gray-300 uppercase tracking-[0.3em] text-[10px]">Secure Payments Accepted</h4>
+                <div class="flex flex-wrap justify-center gap-12 opacity-30 grayscale hover:grayscale-0 hover:opacity-100 transition duration-700">
+                    <i class="fa-brands fa-cc-visa text-5xl"></i>
+                    <i class="fa-brands fa-cc-mastercard text-5xl"></i>
+                    <i class="fa-brands fa-cc-paypal text-5xl"></i>
+                    <i class="fa-brands fa-cc-stripe text-5xl"></i>
+                    <i class="fa-brands fa-cc-apple-pay text-5xl"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-950 text-white pt-24 pb-12">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-16 mb-20">
+                <div class="col-span-1 md:col-span-1">
+                    <span class="text-2xl font-black tracking-tighter mb-8 block uppercase">Arafat <span class="text-red-600">YT</span> Agency</span>
+                    <p class="text-gray-500 font-medium leading-relaxed">Elevating your digital presence with data-driven strategies and premium branding since 2020.</p>
+                </div>
+                <div>
+                    <h4 class="font-black uppercase tracking-widest text-xs mb-8 text-gray-400">Quick Links</h4>
+                    <ul class="space-y-5 text-gray-500 font-bold text-sm">
+                        <li><a href="#home" class="hover:text-red-600 transition">Home</a></li>
+                        <li><a href="#about" class="hover:text-red-600 transition">About Us</a></li>
+                        <li><a href="#services" class="hover:text-red-600 transition">Services</a></li>
+                        <li><a href="#portfolio" class="hover:text-red-600 transition">Portfolio</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-black uppercase tracking-widest text-xs mb-8 text-gray-400">Expertise</h4>
+                    <ul class="space-y-5 text-gray-500 font-bold text-sm">
+                        <li><a href="#" class="hover:text-red-600 transition">YouTube SEO</a></li>
+                        <li><a href="#" class="hover:text-red-600 transition">Channel Growth</a></li>
+                        <li><a href="#" class="hover:text-red-600 transition">Thumbnail Art</a></li>
+                        <li><a href="#" class="hover:text-red-600 transition">Video Strategy</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-black uppercase tracking-widest text-xs mb-8 text-gray-400">Newsletter</h4>
+                    <div class="flex bg-gray-900 rounded-2xl p-1 overflow-hidden focus-within:ring-2 ring-red-600 transition">
+                        <input type="email" placeholder="Email" class="bg-transparent border-none px-4 py-3 w-full focus:ring-0 text-white placeholder-gray-600">
+                        <button class="bg-red-600 px-6 rounded-xl hover:bg-red-700 transition"><i class="fa-solid fa-paper-plane"></i></button>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-white/5 pt-12 text-center text-gray-600 text-[10px] font-black uppercase tracking-[0.2em]">
+                <p>&copy; 2026 Arafat BD. Built for the next generation of creators.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // GSAP Animations Engine
+        gsap.registerPlugin(ScrollTrigger);
+
+        window.addEventListener('load', () => {
+            // Hero Entrances
+            const tl = gsap.timeline();
+            tl.from("#hero-text > *", {
+                y: 50,
+                opacity: 0,
+                duration: 1.2,
+                stagger: 0.15,
+                ease: "power4.out"
+            })
+            .from("#hero-img", {
+                scale: 0.8,
+                opacity: 0,
+                duration: 1.5,
+                ease: "expo.out"
+            }, "-=1");
+
+            // Scroll Reveal All Sections
+            gsap.utils.toArray('.gsap-reveal').forEach(el => {
+                gsap.to(el, {
+                    scrollTrigger: {
+                        trigger: el,
+                        start: "top 85%",
+                        toggleActions: "play none none none"
+                    },
+                    y: 0,
+                    opacity: 1,
+                    duration: 1.2,
+                    ease: "power3.out"
+                });
+            });
+        });
+
+        // Previous Existing Logic Preserved
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if(target) target.scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+
+        const btn = document.getElementById('mobile-menu-btn');
+        btn.addEventListener('click', () => {
+            const menu = document.querySelector('.hidden.md\\:flex');
+            alert('Navigation: Home, Portfolio, Services, About, Team, Contact');
+        });
+
+
+
+
+
+        seeMoreBtn.addEventListener('click', () => {
+            seeMoreBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-2"></i> Syncing...';
+            setTimeout(() => {
+                additionalProjects.forEach((project, index) => {
+                    const item = document.createElement('div');
+                    item.className = 'group relative rounded-[2rem] aspect-video bg-gray-100 img-reveal-container gsap-reveal opacity-100 translate-y-0';
+                    item.innerHTML = `
+                        <img src="${project.img}?auto=format&fit=crop&q=60&w=500" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                        <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition duration-500 flex items-center justify-center backdrop-blur-sm">
+                            <span class="text-white font-black text-lg tracking-tight">${project.title}</span>
+                        </div>
+                    `;
+                    portfolioGrid.appendChild(item);
+                });
+                document.getElementById('see-more-container').style.display = 'none';
+            }, 800);
+        });
+
+        // Carousel Navigation (Logic Preserved)
+        const meetingCarousel = document.getElementById('meeting-carousel');
+        document.getElementById('meet-next').addEventListener('click', () => meetingCarousel.scrollBy({ left: 350, behavior: 'smooth' }));
+        document.getElementById('meet-prev').addEventListener('click', () => meetingCarousel.scrollBy({ left: -350, behavior: 'smooth' }));
+
+        // Testimonial Carousel (Logic Preserved)
+        let currentTestimonial = 0;
+        const slides = document.querySelectorAll('.testimonial-slide');
+        const dots = document.querySelectorAll('#testimonial-dots button');
+        
+        function updateTestimonials(index) {
+            slides.forEach((slide, i) => {
+                slide.classList.add('hidden-slide');
+                dots[i].className = 'h-2 w-3 bg-gray-200 rounded-full transition-all';
+            });
+            slides[index].classList.remove('hidden-slide');
+            dots[index].className = 'h-2 w-10 bg-red-600 rounded-full transition-all';
+            currentTestimonial = index;
+        }
+
+        document.getElementById('testimonial-next').addEventListener('click', () => updateTestimonials((currentTestimonial + 1) % slides.length));
+        document.getElementById('testimonial-prev').addEventListener('click', () => updateTestimonials((currentTestimonial - 1 + slides.length) % slides.length));
+        dots.forEach((dot, i) => dot.addEventListener('click', () => updateTestimonials(i)));
+        setInterval(() => updateTestimonials((currentTestimonial + 1) % slides.length), 8000);
+    </script>
+</body>
+</html>
